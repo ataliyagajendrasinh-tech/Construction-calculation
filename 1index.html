@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>એડવાન્સ બાંધકામ કેલ્ક્યુલેટર | Gajendra Ataliya</title>
+    <style>
+        :root { --brick: #c0392b; --tile: #2980b9; --paint: #9b59b6; --money: #27ae60; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f4f8; padding: 15px; display: flex; justify-content: center; }
+        .container { background: white; width: 100%; max-width: 600px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; border-top: 10px solid var(--brick); }
+        h2 { color: #2c3e50; text-align: center; margin-bottom: 20px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+        
+        .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; display: none; }
+        .res-card { background: #fff; padding: 12px; border-radius: 8px; border: 1px solid #eee; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .res-card h4 { margin: 0 0 5px 0; color: #7f8c8d; font-size: 13px; text-transform: uppercase; }
+        .res-val { font-size: 16px; font-weight: bold; color: #2c3e50; }
+        
+        /* Highlight Colors */
+        .c-bricks { border-bottom: 3px solid var(--brick); }
+        .c-tiles { border-bottom: 3px solid var(--tile); }
+        .c-paint { border-bottom: 3px solid var(--paint); }
+        .c-money { border-bottom: 3px solid var(--money); background: #e8f5e9; grid-column: 1 / span 2; }
+        .c-money .res-val { font-size: 24px; color: var(--money); }
+        
+        .footer { text-align: center; margin-top: 25px; font-size: 13px; color: #95a5a6; border-top: 1px solid #eee; padding-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏠 કમ્પ્લીટ બાંધકામ અંદાજ</h2>
+    
+    <div class="input-group">
+        <label>બાંધકામ એરિયા (Sq.Ft)</label>
+        <input type="number" id="sqft" placeholder="દા.ત. 1000" oninput="calculateAll()">
+    </div>
+
+    <div class="result-grid" id="resGrid">
+        <div class="res-card c-bricks">
+            <h4>🧱 ઈંટો</h4>
+            <div class="res-val" id="bricks">0</div>
+        </div>
+        <div class="res-card">
+            <h4>📦 સિમેન્ટ</h4>
+            <div class="res-val" id="cement">0 Bags</div>
+        </div>
+        <div class="res-card c-tiles">
+            <h4>📐 ટાઈલ્સ એરિયા</h4>
+            <div class="res-val" id="tiles">0 Sq.Ft</div>
+        </div>
+        <div class="res-card c-paint">
+            <h4>🎨 કલર (Paint)</h4>
+            <div class="res-val" id="paint">0 Liters</div>
+        </div>
+        <div class="res-card">
+            <h4>🔩 લોખંડ</h4>
+            <div class="res-val" id="steel">0 Kg</div>
+        </div>
+        <div class="res-card">
+            <h4>👷 મજૂરી ખર્ચ</h4>
+            <div class="res-val" id="labor">₹ 0</div>
+        </div>
+        <div class="res-card c-money">
+            <h4>💰 અંદાજિત કુલ ખર્ચ (ફિનિશિંગ સાથે)</h4>
+            <div class="res-val" id="total">₹ 0</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Created by <b>Gajendra Ataliya</b>
+    </div>
+</div>
+
+<script>
+    function calculateAll() {
+        const sqft = parseFloat(document.getElementById('sqft').value);
+        if (!sqft || sqft <= 0) {
+            document.getElementById('resGrid').style.display = 'none';
+            return;
+        }
+
+        document.getElementById('resGrid').style.display = 'grid';
+
+        // ગણતરીના નિયમો (Standard Approximation)
+        const bricks = sqft * 25;
+        const cement = Math.round(sqft * 0.45); 
+        const steel = sqft * 4;
+        const tiles = sqft * 1.5; 
+        const paint = Math.round((sqft * 3) / 10); 
+        
+        // સરેરાશ ફિનિશિંગ સાથેનો અંદાજિત ભાવ ₹1500 પ્રતિ Sq.Ft
+        const totalCost = sqft * 1500;
+        const laborCost = totalCost * 0.25;
+
+        // ડિસ્પ્લે અપડેટ
+        document.getElementById('bricks').innerText = bricks.toLocaleString() + " નંગ";
+        document.getElementById('cement').innerText = cement + " થેલી";
+        document.getElementById('tiles').innerText = tiles.toLocaleString() + " Sq.Ft";
+        document.getElementById('paint').innerText = paint + " લિટર";
+        document.getElementById('steel').innerText = steel.toLocaleString() + " કિલો";
+        document.getElementById('labor').innerText = "₹ " + laborCost.toLocaleString('en-IN');
+        document.getElementById('total').innerText = "₹ " + totalCost.toLocaleString('en-IN');
+    }
+</script>
+
+</body>
+</html>
